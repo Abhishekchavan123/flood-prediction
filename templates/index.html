@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flood Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f4f8;
+            padding: 40px;
+        }
+        h1 {
+            color: #1e90ff;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input[type="file"] {
+            padding: 10px;
+        }
+        input[type="submit"] {
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .images {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        img {
+            max-width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flood Detection App 🌊</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required><br><br>
+            <input type="submit" value="Upload & Predict">
+        </form>
+
+        {% if input_image %}
+        <div class="images">
+            <div>
+                <h3>Input Image</h3>
+                <img src="{{ input_image }}" alt="Input">
+            </div>
+            <div>
+                <h3>Predicted Mask</h3>
+                <img src="{{ output_image }}" alt="Mask">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
